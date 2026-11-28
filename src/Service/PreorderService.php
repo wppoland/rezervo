@@ -55,6 +55,7 @@ final class PreorderService implements HasHooks
         add_filter('woocommerce_add_cart_item_data', [$this, 'addCartItemData'], 10, 3);
         add_filter('woocommerce_get_item_data', [$this, 'displayCartItemData'], 10, 2);
         add_action('woocommerce_checkout_create_order_line_item', [$this, 'addOrderItemMeta'], 10, 4);
+        add_filter('woocommerce_hidden_order_itemmeta', [$this, 'hideOrderItemMeta']);
 
         // Partner plugins. Each filter only runs when its plugin is active.
         // Waitlist: a pre-order already has its own button, no "Notify me" beside it.
@@ -388,5 +389,18 @@ final class PreorderService implements HasHooks
 
         $item->add_meta_data(__('Pre-order', 'rezervo'), __('Yes', 'rezervo'), true);
         $item->add_meta_data(self::ORDER_LINE_KEY, 'yes', true);
+    }
+
+    /**
+     * Keep the internal line flag off the admin order screen; "Pre-order: Yes" already shows it.
+     *
+     * @param array<int, string> $keys Meta keys hidden on the order screen.
+     * @return array<int, string>
+     */
+    public function hideOrderItemMeta(array $keys): array
+    {
+        $keys[] = self::ORDER_LINE_KEY;
+
+        return $keys;
     }
 }
