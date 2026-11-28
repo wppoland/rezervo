@@ -25,8 +25,8 @@ return [
             'pl' => ['title' => 'Rabat motywacyjny', 'desc' => 'Konfigurowalny rabat procentowy stosowany do każdej linii przedsprzedaży w koszyku (wdrożone).'],
         ],
         [
-            'en' => ['title' => 'Checkout deposit', 'desc' => 'A configurable deposit percentage charged on pre-order lines; the balance is due on release (shipped).'],
-            'pl' => ['title' => 'Zaliczka przy kasie', 'desc' => 'Konfigurowalny procent zaliczki pobierany od linii przedsprzedaży; reszta do zapłaty przy premierze (wdrożone).'],
+            'en' => ['title' => 'Checkout deposit', 'desc' => 'A configurable deposit percentage charged on pre-order lines; the balance is stored on the order for the shop to collect (shipped).'],
+            'pl' => ['title' => 'Zaliczka przy kasie', 'desc' => 'Konfigurowalny procent zaliczki pobierany od linii przedsprzedaży; pozostała kwota zapisuje się w zamówieniu, a sklep pobiera ją sam (wdrożone).'],
         ],
         [
             'en' => ['title' => 'Per-variation pre-orders', 'desc' => 'Mark individual variations as pre-orders with optional per-variation release dates (shipped).'],
