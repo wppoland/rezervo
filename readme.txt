@@ -4,7 +4,7 @@ Tags: woocommerce, preorder, pre-order, backorder, out of stock
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -135,6 +135,9 @@ plugin.
 Rezervo is fully translatable and ships the `rezervo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.9 =
+* Fixed: the admin order screen no longer shows the internal `_preorder_line` row under "Pre-order: Yes". The flag is still stored on the line.
 
 = 1.1.8 =
 * Changed: a variation now always follows its parent product. It is a pre-order when the parent is, with the parent's expected release date, and the stub shows from the moment the product page opens. Pre-order values stored on a variation itself are no longer read; add-ons can still decide per variation through the `preorder/is_preorder` and `preorder/release_date` filters.
