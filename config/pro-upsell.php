@@ -15,10 +15,6 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'The incentive discount, checkout deposit, per-variation pre-orders and release emails ship in version 0.4.0.',
-        'pl' => 'Rabat, zaliczka, przedsprzedaż per wariant i e-maile o premierze są wdrożone w wydaniu 0.4.0.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Incentive discount', 'desc' => 'A configurable percentage discount applied to every pre-order line in the cart.'],
