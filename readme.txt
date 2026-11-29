@@ -4,7 +4,7 @@ Tags: woocommerce, preorder, pre-order, backorder, out of stock
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.10
+Stable tag: 1.1.11
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -135,6 +135,9 @@ plugin.
 Rezervo is fully translatable and ships the `rezervo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.11 =
+* PRO notice on the settings screen: cards corrected to what the PRO plugin does, and plainer wording.
 
 = 1.1.10 =
 * PRO notice: the deposit card says the balance is stored on the order for the shop to collect.
