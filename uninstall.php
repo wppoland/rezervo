@@ -3,9 +3,10 @@
  * Uninstall cleanup for Preorder.
  *
  * Runs when the plugin is deleted from wp-admin. Removes the options Preorder
- * creates. Per-product pre-order meta (_preorder_enabled) is intentionally left
- * in place: it is user content that may be shared with other tools and is cheap
- * to leave.
+ * creates and the internal `_preorder_line` marker on order lines. Per-product
+ * pre-order meta (_preorder_enabled, _preorder_release_date) is intentionally left
+ * in place: it is the merchant's own configuration. The visible "Pre-order: Yes"
+ * line stays on orders because it is part of the order document.
  *
  * @package Preorder
  */
@@ -21,6 +22,9 @@ function preorder_uninstall_site(): void
 {
     delete_option('preorder_settings');
     delete_option('preorder_db_version');
+
+    global $wpdb;
+    $wpdb->delete($wpdb->prefix . 'woocommerce_order_itemmeta', ['meta_key' => '_preorder_line']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 }
 
 // Options are per site, so a network uninstall has to visit every site.
