@@ -4,7 +4,7 @@ Tags: woocommerce, preorder, pre-order, backorder, out of stock
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -136,11 +136,15 @@ Rezervo is fully translatable and ships the `rezervo.pot` template. Translations
 
 == Privacy ==
 
-Rezervo stores its settings and the pre-order flag and release date you set per product in your WordPress database, and marks pre-order order lines; it sets no cookies, stores no customer data and sends nothing off-site.
+Rezervo stores its settings and the pre-order flag and release date you set per product in your WordPress database, and marks pre-order order lines; it sets no cookies, stores no customer data and sends nothing off-site. Deleting the plugin removes its options and the internal marker on order lines; the pre-order settings you typed on products and the visible "Pre-order: Yes" line on orders stay.
 
 Full details: [plogins.com/rezervo/privacy/](https://plogins.com/rezervo/privacy/)
 
 == Changelog ==
+
+= 1.1.13 =
+* Fixed: deleting the plugin now also removes the internal pre-order marker it saved on order lines.
+* The privacy note now says what stays after deletion: the pre-order settings on products and the visible "Pre-order: Yes" line on orders.
 
 = 1.1.12 =
 * Removed an unused field from the PRO notice config that still carried old release wording.

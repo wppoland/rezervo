@@ -20,13 +20,18 @@ function switch_to_blog(int $id): void { $GLOBALS['blog'] = $id; }
 function restore_current_blog(): void { $GLOBALS['blog'] = 1; }
 function delete_option(string $name): void { $GLOBALS['deleted'][] = $GLOBALS['blog'] . ':' . $name; }
 function delete_transient(string $name): void { $GLOBALS['deleted'][] = $GLOBALS['blog'] . ':transient:' . $name; }
+class FakeWpdb {
+    public string $prefix = 'wp_';
+    public function delete(string $t, array $w): void { $GLOBALS['deleted'][] = $GLOBALS['blog'] . ':delete:' . $t . ':' . $w['meta_key']; }
+}
+$wpdb = new FakeWpdb();
 function delete_metadata(string $type, int $id, string $key, string $value = '', bool $all = false): void { $GLOBALS['deleted'][] = 'user:' . $key; }
 
 require __DIR__ . '/../uninstall.php';
 
 $expected = ['user:preorder_pro_banner_dismissed'];
 foreach ([1, 2, 3] as $site) {
-    array_push($expected, "{$site}:preorder_settings", "{$site}:preorder_db_version");
+    array_push($expected, "{$site}:preorder_settings", "{$site}:preorder_db_version", "{$site}:delete:wp_woocommerce_order_itemmeta:_preorder_line");
 }
 sort($expected);
 sort($deleted);
