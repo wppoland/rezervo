@@ -134,6 +134,12 @@ plugin.
 
 Rezervo is fully translatable and ships the `rezervo.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Rezervo stores its settings and the pre-order flag and release date you set per product in your WordPress database, and marks pre-order order lines; it sets no cookies, stores no customer data and sends nothing off-site.
+
+Full details: [plogins.com/rezervo/privacy/](https://plogins.com/rezervo/privacy/)
+
 == Changelog ==
 
 = 1.1.12 =
