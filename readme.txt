@@ -48,6 +48,8 @@ the order, so you can tell pre-orders apart when you pack and ship.
 * [Waitlist - Back in Stock for WooCommerce](https://plogins.com/plogins-waitlist/) - pre-order products and variations show no waitlist form beside the Pre-order button (Waitlist 1.1.5 or later).
 * [Klepsidro - Countdown Timer for WooCommerce](https://plogins.com/klepsidro/) - a pre-order with a future release date counts down to 00:00 on the release day and reads "Releases in" (Klepsidro 1.1.5 or later).
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Rezervo Pro ==
 
 Rezervo Pro is a separate paid plugin that extends Rezervo.
