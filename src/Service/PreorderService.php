@@ -39,7 +39,6 @@ final class PreorderService implements HasHooks
         }
 
         // Make pre-order products purchasable while out of stock.
-        add_filter('woocommerce_is_purchasable', [$this, 'filterPurchasable'], 10, 2);
         add_filter('woocommerce_product_is_in_stock', [$this, 'filterInStock'], 10, 2);
         add_filter('woocommerce_product_backorders_allowed', [$this, 'filterBackordersAllowed'], 10, 2);
 
@@ -179,19 +178,6 @@ final class PreorderService implements HasHooks
     private function applies(mixed $product): bool
     {
         return $product instanceof \WC_Product && $this->meta->isPreorder($product);
-    }
-
-    /**
-     * @param bool $purchasable Current purchasability.
-     */
-    public function filterPurchasable(bool $purchasable, \WC_Product $product): bool
-    {
-        if ($purchasable || ! $this->applies($product)) {
-            return $purchasable;
-        }
-
-        // A pre-order must still have a price to be purchasable.
-        return '' !== (string) $product->get_price();
     }
 
     /**
