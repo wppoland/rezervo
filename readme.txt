@@ -4,7 +4,7 @@ Tags: woocommerce, preorder, pre-order, backorder, out of stock
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.13
+Stable tag: 1.1.14
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -142,6 +142,9 @@ Full details: [plogins.com/rezervo/privacy/](https://plogins.com/rezervo/privacy
 
 == Changelog ==
 
+= 1.1.14 =
+* Security (medium): visitors, including guests, could add draft, private, pending or scheduled pre-order products to the cart and buy them before they were published.
+
 = 1.1.13 =
 * Fixed: deleting the plugin now also removes the internal pre-order marker it saved on order lines.
 * The privacy note now says what stays after deletion: the pre-order settings on products and the visible "Pre-order: Yes" line on orders.
@@ -238,3 +241,8 @@ Full details: [plogins.com/rezervo/privacy/](https://plogins.com/rezervo/privacy
 
 = 0.1.0 =
 * Initial release: per-product pre-order flag, custom button text, out-of-stock purchasability, and cart and order flagging, with a settings screen.
+
+== Upgrade Notice ==
+
+= 1.1.14 =
+Security release. Default installs were exposed only if a pre-order product with a price was kept unpublished (draft, private, pending or scheduled). Nothing beyond updating is needed.
